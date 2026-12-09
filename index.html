@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>11-Décembre 2026 – Compte à rebours</title>
+<meta name="claude:search" content="Compte à rebours en direct jusqu'au 11 décembre, fête nationale du Burkina Faso. La page affiche les jours, heures, minutes et secondes restants sur les couleurs du drapeau, rouge et vert, avec l'étoile jaune, puis un rappel historique de la date. Le jour J, un message de fête et des confettis remplacent le compteur.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: fier, solennel et festif, comme une fête nationale.
+   IDEA: le drapeau lui-même, déployé en bannière de défilé.
+   PICTURE: l'étoile d'or et le compteur posé à cheval sur la frontière rouge/vert.
+   COLOUR and TYPE: rouge, vert, or du drapeau ; Big Shoulders Display pour les chiffres, Barlow pour le texte.
+   LAYOUT: bannière plein écran (rouge, compteur, vert), puis repères historiques et pied de page. */
+:root{color-scheme:light dark;--red:light-dark(#DE2427,#B5171B);--green:light-dark(#00873F,#006A31);--gold:#FCD116;--gold2:#E2B300;--bg:light-dark(#FBFAF6,#0F0F0E);--ink:light-dark(#1B1B1A,#F1EFE8);--muted:light-dark(#5B5A55,#B4B1A8);--card:light-dark(#FFFFFF,#161615);--line:light-dark(#E6E3DA,#2A2926)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:900;line-height:1.05;text-wrap:balance;margin:0}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{min-height:100svh;display:grid;grid-template-rows:1fr auto 1fr;color:#fff;text-align:center}
+.top{background:var(--red);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:14px;padding:clamp(28px,5vw,56px) 16px clamp(18px,3vw,28px)}
+.kick{font-weight:600;font-size:17px;opacity:.92;margin:0}
+.top h1{font-size:clamp(34px,6vw,52px);max-width:16ch}
+.star{width:clamp(96px,17vw,170px);height:auto;filter:drop-shadow(0 6px 14px rgba(0,0,0,.25));animation:glow 4s ease-in-out infinite}
+@keyframes glow{50%{transform:scale(1.04) rotate(2deg)}}
+.mid{background:linear-gradient(var(--red) 50%,var(--green) 50%);padding:0 max(4vw,10px)}
+.clock{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(6px,1.6vw,18px);max-width:860px;margin:0 auto}
+.cell{background:var(--card);color:var(--ink);border-radius:16px;padding:clamp(10px,2vw,22px) 4px clamp(8px,1.6vw,16px);box-shadow:0 14px 30px rgba(0,0,0,.22),inset 0 -4px 0 var(--gold)}
+.num{display:block;font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:900;font-size:clamp(40px,11vw,112px);line-height:.95;font-variant-numeric:tabular-nums}
+.lab{display:block;font-size:clamp(13px,1.6vw,16px);font-weight:600;color:var(--muted);margin-top:4px}
+.tick{animation:tick .45s ease-out}
+@keyframes tick{0%{transform:translateY(-6px);opacity:.3}100%{transform:none;opacity:1}}
+.party{display:none;background:var(--card);color:var(--ink);border-radius:18px;max-width:860px;margin:0 auto;padding:clamp(22px,4vw,40px) 18px;box-shadow:0 14px 30px rgba(0,0,0,.22),inset 0 -5px 0 var(--gold)}
+.party h2{font-size:clamp(36px,7vw,64px);color:var(--red)}
+.party p{margin:8px 0 0;font-size:17px;color:var(--muted)}
+.on .clock{display:none}.on .party{display:block}
+.bot{background:var(--green);display:flex;flex-direction:column;align-items:center;gap:10px;padding:clamp(20px,3vw,30px) 16px clamp(28px,5vw,56px)}
+.when{font-size:clamp(17px,2.2vw,21px);font-weight:700;margin:0}
+.sub{margin:0;font-size:16px;opacity:.95;max-width:56ch}
+.btn{margin-top:8px;min-height:44px;padding:10px 20px;border-radius:999px;border:2px solid var(--gold);background:transparent;color:#fff;font:600 16px Barlow,sans-serif;cursor:pointer}
+.btn:hover{background:var(--gold);color:#1B1B1A}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+</style>
+<header class="hero" id="hero">
+  <div class="top">
+    <p class="kick">Burkina Faso · Fête nationale</p>
+    <h1>Compte à rebours du 11-Décembre <span data-y>2026</span></h1>
+    <svg class="star" viewBox="-104 -104 208 196" aria-hidden="true">
+      <polygon fill="var(--gold)" points="0,-100 22.5,-30.9 95.1,-30.9 36.3,11.8 58.8,80.9 0,38.2 -58.8,80.9 -36.3,11.8 -95.1,-30.9 -22.5,-30.9"/>
+      <g fill="var(--gold2)"><polygon points="0,0 0,-100 22.5,-30.9"/><polygon points="0,0 95.1,-30.9 36.3,11.8"/><polygon points="0,0 58.8,80.9 0,38.2"/><polygon points="0,0 -58.8,80.9 -36.3,11.8"/><polygon points="0,0 -95.1,-30.9 -22.5,-30.9"/></g>
+    </svg>
+  </div>
+  <div class="mid" id="mid">
+    <div class="clock" role="timer" aria-live="off" aria-label="Temps restant avant le 11 décembre">
+      <div class="cell"><span class="num" id="d">--</span><span class="lab">jours</span></div>
+      <div class="cell"><span class="num" id="h">--</span><span class="lab">heures</span></div>
+      <div class="cell"><span class="num" id="m">--</span><span class="lab">minutes</span></div>
+      <div class="cell"><span class="num" id="s">--</span><span class="lab">secondes</span></div>
+    </div>
+    <div class="party" aria-live="polite">
+      <h2>C'est aujourd'hui !</h2>
+      <p>Bonne fête nationale à tout le Burkina Faso, au pays et dans la diaspora.</p>
+    </div>
+  </div>
+  <div class="bot">
+    <p class="when" id="when">Vendredi 11 décembre 2026 · 00 h 00, heure de Ouagadougou</p>
+    <p class="sub" id="ann">68<sup>e</sup> anniversaire de la proclamation de la République</p>
+    <button class="btn" id="copy" type="button">Copier un message à partager</button>
+    <span class="sub" id="copied" aria-live="polite"></span>
+  </div>
+</header>
+<canvas id="fx" hidden></canvas>
+
+<style>
+.hist{background:var(--bg)}
+.hist h2{font-size:clamp(32px,4.4vw,44px);margin-bottom:8px}
+.lead{color:var(--muted);max-width:62ch;margin:0 0 28px;font-size:17px}
+.tl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:0 28px}
+.tl li{border-top:4px solid var(--line);padding:16px 0 22px}
+.tl li:nth-child(1){border-color:var(--red)}.tl li:nth-child(2){border-color:var(--gold)}.tl li:nth-child(3){border-color:var(--green)}.tl li:nth-child(4){border-color:var(--ink)}
+.yr{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:900;font-size:40px;line-height:1;white-space:nowrap}
+.tl b{display:block;margin:8px 0 4px;font-size:17px}
+.tl p{margin:0;color:var(--muted)}
+.note{margin-top:30px;padding:20px 22px;border-radius:14px;background:var(--card);border:1px solid var(--line);max-width:820px}
+.note b{color:var(--green)}
+.note p{margin:6px 0 0}
+</style>
+<section class="band hist">
+  <div class="wrap">
+    <h2>Pourquoi le 11 décembre ?</h2>
+    <p class="lead">La fête nationale ne marque pas le jour de l'indépendance, mais celui où la Haute-Volta est devenue une République, première étape vers la souveraineté.</p>
+    <ol class="tl">
+      <li><span class="yr">11 déc. 1958</span><b>Proclamation de la République</b><p>La Haute-Volta devient une république au sein de la Communauté franco-africaine.</p></li>
+      <li><span class="yr">5 août 1960</span><b>Indépendance</b><p>Le pays accède à la souveraineté nationale et internationale.</p></li>
+      <li><span class="yr">4 août 1984</span><b>Naissance du Burkina Faso</b><p>La Haute-Volta prend le nom de Burkina Faso, « pays des hommes intègres ».</p></li>
+      <li><span class="yr" data-y>2026</span><b>Le 11-Décembre aujourd'hui</b><p>Une célébration placée sous le signe de la souveraineté nationale.</p></li>
+    </ol>
+    <div class="note" id="y2026">
+      <b>Au programme en 2026</b>
+      <p>Après six ans d'interruption, le grand défilé militaire fait son retour à Ouagadougou le vendredi 11 décembre, avec des défilés militaires et paramilitaires dans les chefs-lieux de région. Des conférences publiques accompagnent la célébration.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+footer{background:var(--ink);color:var(--bg);text-align:center;padding:28px 16px 34px}
+.flagbar{display:flex;height:8px;max-width:180px;margin:0 auto 14px;border-radius:4px;overflow:hidden}
+.flagbar i{flex:1}
+footer p{margin:0;font-weight:600}
+footer small{display:block;margin-top:6px;opacity:.75;font-size:13px}
+</style>
+<footer>
+  <div class="flagbar"><i style="background:var(--red)"></i><i style="background:var(--gold)"></i><i style="background:var(--green)"></i></div>
+  <p>Unité – Progrès – Justice</p>
+  <small>Heure de référence : Ouagadougou (GMT). Le compteur se relance chaque année automatiquement.</small>
+</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,'0');
+const hero=$('hero'),fx=$('fx');
+const jours=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let last={},year=null,party=false,raf=0;
+
+function target(now){
+  let y=new Date(now).getUTCFullYear();
+  let start=Date.UTC(y,11,11);
+  if(now>=start+864e5){y++;start=Date.UTC(y,11,11)}
+  return {y,start,end:start+864e5};
+}
+function setYear(y,start){
+  if(year===y)return;year=y;
+  document.querySelectorAll('[data-y]').forEach(e=>e.textContent=y);
+  const j=jours[new Date(start).getUTCDay()];
+  $('when').textContent=`${j[0].toUpperCase()+j.slice(1)} 11 décembre ${y} · 00 h 00, heure de Ouagadougou`;
+  $('ann').innerHTML=`${y-1958}<sup>e</sup> anniversaire de la proclamation de la République`;
+  $('y2026').hidden=y!==2026;
+  document.title=`11-Décembre ${y} – Compte à rebours`;
+}
+function put(id,v){
+  if(last[id]===v)return;last[id]=v;
+  const e=$(id);e.textContent=v;
+  if(!reduce){e.classList.remove('tick');void e.offsetWidth;e.classList.add('tick')}
+}
+function tick(){
+  const now=Date.now(),t=target(now);
+  setYear(t.y,t.start);
+  const on=now>=t.start&&now<t.end;
+  if(on!==party){party=on;hero.classList.toggle('on',on);on?startFx():stopFx()}
+  if(on)return;
+  let r=Math.max(0,Math.floor((t.start-now)/1000));
+  put('d',String(Math.floor(r/86400)).padStart(2,'0'));r%=86400;
+  put('h',pad(Math.floor(r/3600)));r%=3600;
+  put('m',pad(Math.floor(r/60)));
+  put('s',pad(r%60));
+}
+function remaining(){
+  const now=Date.now(),t=target(now);
+  if(now>=t.start)return "C'est aujourd'hui le 11-Décembre ! Bonne fête nationale au Burkina Faso.";
+  const d=Math.ceil((t.start-now)/864e5);
+  return d<=1?`Plus qu'un jour avant le 11-Décembre ${t.y} ! Bonne fête nationale au Burkina Faso.`:`Plus que ${d} jours avant le 11-Décembre ${t.y}, fête nationale du Burkina Faso !`;
+}
+$('copy').addEventListener('click',async()=>{
+  const msg=remaining();
+  try{await navigator.clipboard.writeText(msg);$('copied').textContent='Message copié. Collez-le dans WhatsApp, Facebook…'}
+  catch(e){$('copied').textContent=msg}
+});
+
+/* Confettis aux couleurs du drapeau, le jour J */
+let bits=[];
+function startFx(){
+  if(reduce)return;
+  fx.hidden=false;const c=fx.getContext('2d');
+  const size=()=>{fx.width=innerWidth*devicePixelRatio;fx.height=innerHeight*devicePixelRatio};
+  size();addEventListener('resize',size);
+  const cols=['#DE2427','#00873F','#FCD116'];
+  bits=Array.from({length:140},()=>({x:Math.random(),y:Math.random()*-1,v:.0015+Math.random()*.003,r:Math.random()*6.28,w:6+Math.random()*8,c:cols[Math.floor(Math.random()*3)],s:(Math.random()-.5)*.1}));
+  const loop=()=>{
+    const W=fx.width,H=fx.height,k=devicePixelRatio;c.clearRect(0,0,W,H);
+    for(const b of bits){b.y+=b.v;b.r+=b.s;if(b.y>1.05){b.y=-.05;b.x=Math.random()}
+      c.save();c.translate(b.x*W+Math.sin(b.r*3)*12*k,b.y*H);c.rotate(b.r);c.fillStyle=b.c;c.fillRect(-b.w*k/2,-b.w*k/4,b.w*k,b.w*k/2);c.restore()}
+    raf=requestAnimationFrame(loop)};
+  loop();
+}
+function stopFx(){cancelAnimationFrame(raf);fx.hidden=true}
+
+tick();setInterval(tick,1000);
+}
+</script>
+</body>
+</html>
