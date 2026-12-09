@@ -11,7 +11,7 @@
 <style>
 /* VOICE: fier, solennel et festif, comme une fête nationale.
    IDEA: le drapeau lui-même, déployé en bannière de défilé.
-   PICTURE: l'étoile d'or et le compteur posé à cheval sur la frontière rouge/vert.
+   PICTURE: l'étoile d'or posée sur la frontière rouge/vert, comme sur le drapeau, et le compteur sur le vert.
    COLOUR and TYPE: rouge, vert, or du drapeau ; Big Shoulders Display pour les chiffres, Barlow pour le texte.
    LAYOUT: bannière plein écran (rouge, compteur, vert), puis repères historiques et pied de page. */
 :root{color-scheme:light dark;--red:light-dark(#DE2427,#B5171B);--green:light-dark(#00873F,#006A31);--gold:#FCD116;--gold2:#E2B300;--bg:light-dark(#FBFAF6,#0F0F0E);--ink:light-dark(#1B1B1A,#F1EFE8);--muted:light-dark(#5B5A55,#B4B1A8);--card:light-dark(#FFFFFF,#161615);--line:light-dark(#E6E3DA,#2A2926)}
@@ -28,23 +28,23 @@ h1,h2{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:900;line
 
 <style>
 .hero{min-height:100svh;display:grid;grid-template-rows:1fr auto 1fr;color:#fff;text-align:center}
-.top{background:var(--red);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:14px;padding:clamp(28px,5vw,56px) 16px clamp(18px,3vw,28px)}
+.top{background:var(--red);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:14px;padding:clamp(28px,5vw,56px) 16px clamp(16px,2.5vw,24px)}
 .kick{font-weight:600;font-size:17px;opacity:.92;margin:0}
 .top h1{font-size:clamp(34px,6vw,52px);max-width:16ch}
-.star{width:clamp(96px,17vw,170px);height:auto;filter:drop-shadow(0 6px 14px rgba(0,0,0,.25));animation:glow 4s ease-in-out infinite}
+.star{display:block;margin:0 auto;width:clamp(120px,20vw,200px);height:auto;filter:drop-shadow(0 8px 16px rgba(0,0,0,.3));animation:glow 4s ease-in-out infinite}
 @keyframes glow{50%{transform:scale(1.04) rotate(2deg)}}
-.mid{background:linear-gradient(var(--red) 50%,var(--green) 50%);padding:0 max(4vw,10px)}
-.clock{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(6px,1.6vw,18px);max-width:860px;margin:0 auto}
+.mid{background:linear-gradient(var(--red) 50%,var(--green) 50%)}
+.clock{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(6px,1.6vw,18px);width:100%;max-width:860px;margin:0 auto 10px}
 .cell{background:var(--card);color:var(--ink);border-radius:16px;padding:clamp(10px,2vw,22px) 4px clamp(8px,1.6vw,16px);box-shadow:0 14px 30px rgba(0,0,0,.22),inset 0 -4px 0 var(--gold)}
 .num{display:block;font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:900;font-size:clamp(40px,11vw,112px);line-height:.95;font-variant-numeric:tabular-nums}
 .lab{display:block;font-size:clamp(13px,1.6vw,16px);font-weight:600;color:var(--muted);margin-top:4px}
 .tick{animation:tick .45s ease-out}
 @keyframes tick{0%{transform:translateY(-6px);opacity:.3}100%{transform:none;opacity:1}}
-.party{display:none;background:var(--card);color:var(--ink);border-radius:18px;max-width:860px;margin:0 auto;padding:clamp(22px,4vw,40px) 18px;box-shadow:0 14px 30px rgba(0,0,0,.22),inset 0 -5px 0 var(--gold)}
+.party{display:none;width:100%;margin-bottom:10px;background:var(--card);color:var(--ink);border-radius:18px;max-width:860px;margin:0 auto;padding:clamp(22px,4vw,40px) 18px;box-shadow:0 14px 30px rgba(0,0,0,.22),inset 0 -5px 0 var(--gold)}
 .party h2{font-size:clamp(36px,7vw,64px);color:var(--red)}
 .party p{margin:8px 0 0;font-size:17px;color:var(--muted)}
 .on .clock{display:none}.on .party{display:block}
-.bot{background:var(--green);display:flex;flex-direction:column;align-items:center;gap:10px;padding:clamp(20px,3vw,30px) 16px clamp(28px,5vw,56px)}
+.bot{background:var(--green);display:flex;flex-direction:column;align-items:center;gap:10px;padding:clamp(16px,2.5vw,24px) max(4vw,10px) clamp(28px,5vw,56px)}
 .when{font-size:clamp(17px,2.2vw,21px);font-weight:700;margin:0}
 .sub{margin:0;font-size:16px;opacity:.95;max-width:56ch}
 .btn{margin-top:8px;min-height:44px;padding:10px 20px;border-radius:999px;border:2px solid var(--gold);background:transparent;color:#fff;font:600 16px Barlow,sans-serif;cursor:pointer}
@@ -56,12 +56,14 @@ h1,h2{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:900;line
   <div class="top">
     <p class="kick">Burkina Faso · Fête nationale</p>
     <h1>Compte à rebours du <span style="white-space:nowrap">11-Décembre <span data-y>2026</span></span></h1>
-    <svg class="star" viewBox="-104 -104 208 196" aria-hidden="true">
+  </div>
+  <div class="mid" id="mid">
+    <svg class="star" viewBox="-104 -104 208 208" aria-hidden="true">
       <polygon fill="var(--gold)" points="0,-100 22.5,-30.9 95.1,-30.9 36.3,11.8 58.8,80.9 0,38.2 -58.8,80.9 -36.3,11.8 -95.1,-30.9 -22.5,-30.9"/>
       <g fill="var(--gold2)"><polygon points="0,0 0,-100 22.5,-30.9"/><polygon points="0,0 95.1,-30.9 36.3,11.8"/><polygon points="0,0 58.8,80.9 0,38.2"/><polygon points="0,0 -58.8,80.9 -36.3,11.8"/><polygon points="0,0 -95.1,-30.9 -22.5,-30.9"/></g>
     </svg>
   </div>
-  <div class="mid" id="mid">
+  <div class="bot">
     <div class="clock" role="timer" aria-live="off" aria-label="Temps restant avant le 11 décembre">
       <div class="cell"><span class="num" id="d">--</span><span class="lab">jours</span></div>
       <div class="cell"><span class="num" id="h">--</span><span class="lab">heures</span></div>
@@ -72,8 +74,6 @@ h1,h2{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:900;line
       <h2>C'est aujourd'hui !</h2>
       <p>Bonne fête nationale à tout le Burkina Faso, au pays et dans la diaspora.</p>
     </div>
-  </div>
-  <div class="bot">
     <p class="when" id="when">Vendredi 11 décembre 2026 · 00 h 00, heure de Ouagadougou</p>
     <p class="sub" id="ann">68<sup>e</sup> anniversaire de la proclamation de la République</p>
     <button class="btn" id="copy" type="button">Copier un message à partager</button>
